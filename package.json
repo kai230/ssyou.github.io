@@ -6,30 +6,34 @@
     "build": "hexo generate",
     "clean": "hexo clean",
     "deploy": "hexo deploy",
-    "server": "hexo server"
+    "server": "hexo server",
+    "test": "hexo generate --silent"
   },
   "hexo": {
     "version": "7.3.0"
   },
   "dependencies": {
+    "autoprefixer": "^10.4.21",
     "hexo": "^7.3.0",
     "hexo-autoprefixer": "^2.0.0",
     "hexo-deployer-git": "^4.0.0",
     "hexo-generator-archive": "^2.0.0",
-    "hexo-generator-baidu-sitemap": "^0.1.9",
     "hexo-generator-category": "^2.0.0",
     "hexo-generator-feed": "^3.0.0",
     "hexo-generator-index": "^4.0.0",
     "hexo-generator-search": "^2.4.3",
-    "hexo-generator-seo-friendly-sitemap": "^0.2.1",
     "hexo-generator-tag": "^2.0.0",
-    "hexo-neat": "^1.0.9",
     "hexo-renderer-ejs": "^2.0.0",
     "hexo-renderer-marked": "^6.2.0",
     "hexo-renderer-pug": "^3.0.0",
     "hexo-renderer-stylus": "^3.0.1",
     "hexo-server": "^3.0.0",
     "hexo-theme-landscape": "^1.0.0",
+    "postcss": "^8.4.31",
     "strip-ansi": "^6.0.1"
+  },
+  "overrides": {
+    "postcss": "^8.4.31",
+    "autoprefixer": "^10.4.21"
   }
 }
