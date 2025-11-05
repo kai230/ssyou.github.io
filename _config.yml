@@ -138,30 +138,17 @@ theme: butterfly
 
 # Plugins configuration
 plugins:
-  - hexo-generator-seo-friendly-sitemap
-  - hexo-generator-baidu-sitemap
   - hexo-generator-feed
-  - hexo-neat
   - hexo-autoprefixer
   - hexo-generator-archive
   - hexo-generator-category
   - hexo-generator-tag
   - hexo-generator-index
+  - hexo-generator-search
 
 # Scripts
 scripts:
   - theme-patches/head-patch.js
-
-# SEO-friendly Sitemap Configuration
-seo_sitemap:
-  path: sitemap.xml
-  rel: false
-  tags: true
-  categories: true
-
-# Baidu Sitemap Configuration
-baidusitemap:
-  path: baidusitemap.xml
 
 # Feed Configuration
 feed:
@@ -172,22 +159,6 @@ feed:
   content:
   content_limit: 140
   content_limit_delim: ' '
-
-# Hexo Neat Configuration
-neat:
-  enable: true
-  exclude:
-    - '*.min.css'
-    - '*.min.js'
-  js:
-    enable: true
-    compress: true
-  css:
-    enable: true
-    compress: true
-  html:
-    enable: true
-    compress: true
 
 # Autoprefixer Configuration
 autoprefixer:

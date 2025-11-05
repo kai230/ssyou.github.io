@@ -69,6 +69,10 @@ _multiconfig.yml
 *.sln
 *.sw?
 
+# Package manager lock files (keep package-lock.json in version control)
+# yarn.lock
+# pnpm-lock.yaml
+
 # Theme specific - don't version control theme changes
 # themes/butterfly/source/
 # themes/butterfly/layout/

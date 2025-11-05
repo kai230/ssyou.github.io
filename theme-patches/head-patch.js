@@ -12,28 +12,32 @@ hexo.extend.filter.register('after_generate', function() {
     try {
       let content = fs.readFileSync(htmlPath, 'utf8');
       
-      // 确保有正确的X-Content-Type-Options头部
-      if (!content.includes('X-Content-Type-Options')) {
-        content = content.replace(
-          /<meta http-equiv="X-UA-Compatible" content="IE=edge">/, 
-          '<meta http-equiv="X-UA-Compatible" content="IE=edge">\n    <meta http-equiv="X-Content-Type-Options" content="nosniff">'
-        );
+      // 如果文件为空或太小，跳过处理
+      if (!content || content.length < 50) {
+        return;
       }
       
-      // 确保有正确的Cache-Control头部
-      if (!content.includes('Cache-Control')) {
+      let modified = false;
+      
+      // 确保有正确的X-Content-Type-Options头部
+      if (!content.includes('X-Content-Type-Options') && content.includes('</head>')) {
         content = content.replace(
-          /<meta http-equiv="X-Content-Type-Options" content="nosniff">/, 
-          '<meta http-equiv="X-Content-Type-Options" content="nosniff">\n    <meta http-equiv="Cache-Control" content="max-age=3600, public">'
+          /<\/head>/, 
+          '    <meta http-equiv="X-Content-Type-Options" content="nosniff">\n  </head>'
         );
+        modified = true;
       }
       
       // 修复viewport元标签格式
       if (content.includes('viewport') && !content.includes('viewport-fit=cover')) {
-        content = content.replace(
-          /<meta name="viewport" content="[^"]*">/, 
-          '<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">'
-        );
+        const viewportMatch = content.match(/<meta name="viewport" content="([^"]*)"/);
+        if (viewportMatch && !viewportMatch[1].includes('viewport-fit')) {
+          content = content.replace(
+            /<meta name="viewport" content="([^"]*)"/, 
+            '<meta name="viewport" content="$1, viewport-fit=cover"'
+          );
+          modified = true;
+        }
       }
       
       // 确保favicon链接正确
@@ -42,10 +46,13 @@ hexo.extend.filter.register('after_generate', function() {
           /<link rel="shortcut icon" href="[^"]*">/, 
           '<link rel="shortcut icon" href="/favicon.svg">'
         );
+        modified = true;
       }
       
-      fs.writeFileSync(htmlPath, content, 'utf8');
-      console.log(`安全头部已应用到: ${htmlPath}`);
+      // 只有在内容被修改时才写入
+      if (modified) {
+        fs.writeFileSync(htmlPath, content, 'utf8');
+      }
     } catch (error) {
       console.error(`应用安全头部失败: ${htmlPath}`, error);
     }
